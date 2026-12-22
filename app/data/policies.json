@@ -1,0 +1,32 @@
+{
+  "access": {
+    "version": "IT-ACCESS-2027-DEMO-v1",
+    "rules": [
+      {"id":"A1","text":"Inactive employees must not receive new access."},
+      {"id":"A2","text":"Existing access requires no duplicate request."},
+      {"id":"A3","text":"An active employee and recorded manager approval are required for a new access case."},
+      {"id":"A4","text":"Privileged access additionally requires recorded security approval. Otherwise escalate."},
+      {"id":"A5","text":"A complete and eligible case is ready for human review, not automatic access provisioning."}
+    ]
+  },
+  "invoice": {
+    "version": "AP-RECON-2027-DEMO-v1",
+    "rules": [
+      {"id":"F1","text":"Duplicate invoices must be blocked."},
+      {"id":"F2","text":"Invoice vendor must match the purchase order vendor; mismatch is blocked."},
+      {"id":"F3","text":"Invoice amount and currency must match the purchase order; mismatch is escalated."},
+      {"id":"F4","text":"Receipt must be recorded and goods fully received. Missing documentation requires more information."},
+      {"id":"F5","text":"Matched invoices are ready for human review, not automatic payment."}
+    ]
+  },
+  "incident": {
+    "version": "SEC-TRIAGE-2027-DEMO-v1",
+    "rules": [
+      {"id":"S1","text":"Confirmed customer data exposure is critical and must be escalated to Security."},
+      {"id":"S2","text":"An ongoing outage of at least 30 minutes or at least 100 affected users is high priority."},
+      {"id":"S3","text":"Suspicious security activity is high priority even without confirmed exposure."},
+      {"id":"S4","text":"A resolved incident with no confirmed exposure or suspicious activity requires no new case."},
+      {"id":"S5","text":"Missing telemetry requires more information; other ongoing incidents are routine."}
+    ]
+  }
+}
