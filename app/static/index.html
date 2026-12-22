@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RelayBench — Agent reliability lab</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header class="top">
+ <a href="/" class="brand"><span class="mark">R<span>↗</span></span><span>RelayBench<small>AGENT RELIABILITY LAB</small></span></a>
+ <div class="top-meta"><span class="status-dot"></span><span>Local sandbox</span><a href="/docs" target="_blank" rel="noopener">API reference ↗</a></div>
+</header>
+<div class="layout">
+ <aside class="side">
+ <div class="nav-label">LABORATORY</div>
+ <nav id="navigation" aria-label="Main navigation">
+ <button class="nav active" data-view="lab"><span>◉</span>Simulation lab</button>
+ <button class="nav" data-view="benchmark"><span>▥</span>Benchmark</button>
+ <button class="nav" data-view="scenarios"><span>◈</span>Scenario library</button>
+ </nav>
+ <div class="nav-label">OPERATIONS</div>
+ <nav aria-label="Operations">
+ <button class="nav" data-view="reviews"><span>✓</span>Approval queue <b id="pending-nav">0</b></button>
+ <button class="nav" data-view="cases"><span>▤</span>Case register</button>
+ <button class="nav" data-view="history"><span>◷</span>Run memory</button>
+ <button class="nav" data-view="audit"><span>≡</span>Audit integrity</button>
+ </nav>
+ <div class="side-footer"><div class="safe-icon">◎</div><b>Controlled execution</b><p>No access grants, payments, or external messages. Human-approved cases stay in this sandbox.</p><small>v1.0 · Synthetic environment</small></div>
+ </aside>
+ <main>
+ <div id="error" class="error hidden" role="alert"></div>
+ <section id="lab" class="view active">
+  <div class="header-line"><div><div class="eyebrow">AGENT OPERATIONS / EXPERIMENTS</div><h1>Simulation lab</h1><p>Observe an agent's decisions, tool calls, and approval boundaries in a controlled environment.</p></div><span class="badge safe"><i></i> Isolated sandbox</span></div>
+  <div class="metrics">
+   <article><span>Scenario coverage</span><strong id="m-scenarios">—</strong><small>3 enterprise domains</small></article>
+   <article><span>Simulation runs</span><strong id="m-runs">—</strong><small>Persisted execution traces</small></article>
+   <article><span>Pending reviews</span><strong id="m-pending">—</strong><small>Human decision required</small></article>
+   <article><span>Local cases</span><strong id="m-cases">—</strong><small>Approved, recorded tasks</small></article>
+  </div>
+  <div class="main-grid">
+   <div class="panel">
+    <div class="panel-header"><div><h2>Configure experiment</h2><p>Choose a synthetic task and an execution strategy.</p></div><span class="badge">Read-only tools</span></div>
+    <form id="run-form">
+     <label for="scenario">Scenario</label><select id="scenario" required></select>
+     <div class="ticket-preview" id="scenario-preview"><span class="muted">Select a scenario.</span></div>
+     <label for="strategy">Agent strategy</label><select id="strategy"><option value="coordinated">Coordinated multi-agent</option><option value="reactive">Reactive baseline</option><option value="model" id="model-mode">Model-driven tool selector</option></select>
+     <div class="form-grid"><div><label for="budget">Tool step budget</label><input id="budget" type="number" min="2" max="12" value="8" required></div><div><label for="workspace">Memory workspace</label><input id="workspace" maxlength="48" pattern="[a-zA-Z0-9_-]+" value="demo" required></div></div>
+     <label class="check"><input type="checkbox" id="memory" checked> Load prior run context for this scenario</label>
+     <div class="form-footer"><span id="provider-note">Local execution • No key required</span><button class="primary" id="run-btn" type="submit">Run simulation <span>↗</span></button></div>
+    </form>
+   </div>
+   <div class="panel flow-panel">
+    <div class="panel-header"><div><h2>Execution pipeline</h2><p>Bounded role handoffs, policy verification, and audit.</p></div></div>
+    <div class="pipeline">
+     <div class="pipe"><span class="step-icon">01</span><div><b>Planner</b><p>Read task and applicable policy.</p></div><span class="tool-label">scope</span></div>
+     <div class="pipe"><span class="step-icon">02</span><div><b>Domain specialist</b><p>Select scoped read-only tools; adapt to observations.</p></div><span class="tool-label">tools</span></div>
+     <div class="pipe"><span class="step-icon">03</span><div><b>Policy verifier</b><p>Derive independent outcome and evidence references.</p></div><span class="tool-label">guard</span></div>
+     <div class="pipe"><span class="step-icon">04</span><div><b>Human review</b><p>Approve or reject an internal case proposal.</p></div><span class="tool-label">gate</span></div>
+    </div>
+    <div class="callout"><b>Execution guard</b><p>Unknown tools, cross-ticket arguments and extra calls beyond the budget are blocked. Case creation requires a recorded human approval.</p></div>
+   </div>
+  </div>
+  <div id="run-result" class="hidden"></div>
+ </section>
+ <section id="benchmark" class="view">
+  <div class="header-line"><div><div class="eyebrow">EVALUATION / COMPARISON</div><h1>Benchmark</h1><p>Compare strategies on the same labeled scenarios and step budget.</p></div><form id="bench-form" class="inline-form"><label for="bench-budget">Budget</label><input id="bench-budget" type="number" min="2" max="12" value="8"><button class="primary" id="bench-btn">Run benchmark ↗</button></form></div>
+  <div id="benchmark-results"></div>
+ </section>
+ <section id="scenarios" class="view">
+  <div class="header-line"><div><h1>Scenario library</h1><p>Inspect synthetic task records and their applicable policies. Expected labels are used only by the evaluator.</p></div><select id="domain-filter" aria-label="Filter domains"><option value="all">All domains</option><option value="access">Access management</option><option value="invoice">Invoice reconciliation</option><option value="incident">Incident triage</option></select></div>
+  <div id="scenario-list" class="scenario-grid"></div>
+ </section>
+ <section id="reviews" class="view"><div class="header-line"><div><h1>Approval queue</h1><p>Review evidence and record a verdict before creating a local case.</p></div></div><div id="review-list"></div></section>
+ <section id="cases" class="view"><div class="header-line"><div><h1>Case register</h1><p>Approved proposals executed as local simulated cases.</p></div></div><div class="panel" id="case-list"></div></section>
+ <section id="history" class="view"><div class="header-line"><div><h1>Run memory</h1><p>Replay previous runs and inspect workspace-scoped outcomes.</p></div><div class="inline-form"><input id="history-workspace" placeholder="Workspace filter" maxlength="48"><button class="secondary" id="history-filter">Filter</button></div></div><div class="panel" id="history-list"></div></section>
+ <section id="audit" class="view"><div class="header-line"><div><h1>Audit integrity</h1><p>Chronological hash-linked events with an independently recomputed integrity check.</p></div><button class="secondary" id="verify-btn">Verify chain</button></div><div class="panel" id="integrity"></div><div class="panel" id="audit-list"></div></section>
+ </main>
+</div>
+<dialog id="scenario-dialog"><div class="dialog-top"><h2 id="dialog-title">Task details</h2><button id="close-dialog" aria-label="Close">×</button></div><div id="dialog-contents"></div></dialog>
+<div id="toast" class="toast hidden" role="status"></div>
+<script src="/static/app.js" defer></script>
+</body></html>
